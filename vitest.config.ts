@@ -5,6 +5,7 @@ export default defineConfig({
     projects: [
       "packages/catalog",
       "packages/chat",
+      "packages/adapter-chatto",
       "packages/adapter-discord",
       "packages/adapter-gchat",
       "packages/adapter-github",

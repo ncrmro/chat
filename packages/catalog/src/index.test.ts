@@ -111,6 +111,7 @@ interface WorkspacePackage {
   name: string;
   peerDependencies: Record<string, string>;
   peerDependenciesMeta: Record<string, { optional?: boolean }>;
+  private: boolean;
 }
 
 const WORKSPACE_PACKAGES: readonly WorkspacePackage[] = readdirSync(
@@ -128,11 +129,13 @@ const WORKSPACE_PACKAGES: readonly WorkspacePackage[] = readdirSync(
       name: packageJson.name,
       peerDependencies: packageJson.peerDependencies ?? {},
       peerDependenciesMeta: packageJson.peerDependenciesMeta ?? {},
+      private: packageJson.private ?? false,
     };
   });
 
 const ADAPTER_PACKAGES = WORKSPACE_PACKAGES.filter(
   (pkg) =>
+    !pkg.private &&
     ADAPTER_OR_STATE_PACKAGE_DIR.test(pkg.dir) &&
     !NON_ADAPTER_PACKAGE_DIRS.has(pkg.dir)
 );
@@ -252,7 +255,7 @@ describe("adapters catalog", () => {
     }
   });
 
-  test("every adapter and state package in this repo is cataloged", () => {
+  test("every publishable adapter and state package in this repo is cataloged", () => {
     expect(ADAPTER_PACKAGES.length).toBeGreaterThan(0);
     for (const pkg of ADAPTER_PACKAGES) {
       expect(

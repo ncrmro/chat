@@ -1,0 +1,59 @@
+{
+  "name": "@chat-adapter/chatto",
+  "version": "4.45.0",
+  "description": "Chatto adapter for Chat SDK",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ncrmro/chat.git",
+    "directory": "packages/adapter-chatto"
+  },
+  "homepage": "https://github.com/ncrmro/chat/tree/main/packages/adapter-chatto",
+  "bugs": {
+    "url": "https://github.com/ncrmro/chat/issues"
+  },
+  "keywords": [
+    "chat",
+    "chat-sdk",
+    "chatto",
+    "bot",
+    "adapter"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@chat-adapter/shared": "workspace:*",
+    "chat": "workspace:*"
+  },
+  "devDependencies": {
+    "@chat-adapter/state-memory": "workspace:*",
+    "@chat-adapter/tests": "workspace:*",
+    "@types/node": "^25.3.2",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.3"
+  },
+  "private": true
+}
